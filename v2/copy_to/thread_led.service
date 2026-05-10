@@ -1,0 +1,12 @@
+[Unit]
+Description=Thread LED Service
+After=network.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/thread_led
+Restart=on-failure          # 崩溃后自动重启
+RestartSec=3                # 3秒后重启
+
+[Install]
+WantedBy=multi-user.target
