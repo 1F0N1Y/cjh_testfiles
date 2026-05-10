@@ -14,8 +14,8 @@ PASSWORD = "64523"
 RTCM_FIFO_NAME = "/tmp/rtcm_fifo"
 GGA_FIFO_NAME = "/tmp/um982_nmea_fifo"
 
-# NETWORK_INTERFACE = "pcie0"    #5g
-NETWORK_INTERFACE = "wlp1s0"    #wifi
+NETWORK_INTERFACE = "pcie0"    #5g
+#NETWORK_INTERFACE = "wlp1s0"    #wifi
 
 GGA_STRING = "$GNGGA,063152.00,2813.89523221,N,11252.46295247,E,1,16,1.1,68.5834,M,-16.6174,M,,*68\r\n"
 
