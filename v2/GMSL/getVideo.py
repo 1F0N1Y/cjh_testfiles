@@ -1,6 +1,6 @@
 import cv2
 import datetime
-path = "/home/"
+path = "/data/"
 
 device0 = "video0"
 device1 = "video1"
@@ -18,7 +18,7 @@ gst_str0 = (
     f"halignment=left valignment=top font-desc='Sans, 20' ! "
     f"tee name=t "
     f"t. ! queue ! videoconvert ! mpph264enc bps=4000000 rc-mode=cbr ! " 
-    f"h264parse ! matroskamux ! filesink location=/home/record.mkv "
+    f"h264parse ! matroskamux ! filesink location={path}/{device0}.mkv "
     f"t. ! videoscale ! video/x-raw,width=480,height=384 ! videoconvert ! appsink"
 )
 gst_str1 = (
