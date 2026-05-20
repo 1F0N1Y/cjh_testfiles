@@ -1,32 +1,31 @@
 v4l2-ctl -d /dev/video0 --set-fmt-video=width=1920,height=1536,\
 pixelformat=UYVY --stream-mmap=3 --stream-skip=3 \
 --stream-to=./cif0.out --stream-count=1 --stream-poll
-
+sleep 1
 v4l2-ctl -d /dev/video1 --set-fmt-video=width=1920,height=1536,\
 pixelformat=UYVY --stream-mmap=3 --stream-skip=3 \
 --stream-to=./cif1.out --stream-count=1 --stream-poll
-
+sleep 1
 v4l2-ctl -d /dev/video2 --set-fmt-video=width=1920,height=1536,\
 pixelformat=UYVY --stream-mmap=3 --stream-skip=3 \
 --stream-to=./cif2.out --stream-count=1 --stream-poll
-
+sleep 1
 v4l2-ctl -d /dev/video3 --set-fmt-video=width=1920,height=1536,\
 pixelformat=UYVY --stream-mmap=3 --stream-skip=3 \
 --stream-to=./cif3.out --stream-count=1 --stream-poll
-
-
+sleep 1
 v4l2-ctl -d /dev/video11 --set-fmt-video=width=1920,height=1536,\
 pixelformat=UYVY --stream-mmap=3 --stream-skip=3 \
 --stream-to=./cif11.out --stream-count=1 --stream-poll
-
+sleep 1
 v4l2-ctl -d /dev/video12 --set-fmt-video=width=1920,height=1536,\
 pixelformat=UYVY --stream-mmap=3 --stream-skip=3 \
 --stream-to=./cif12.out --stream-count=1 --stream-poll
-
+sleep 1
 v4l2-ctl -d /dev/video13 --set-fmt-video=width=1920,height=1536,\
 pixelformat=UYVY --stream-mmap=3 --stream-skip=3 \
 --stream-to=./cif13.out --stream-count=1 --stream-poll
-
+sleep 1
 v4l2-ctl -d /dev/video14 --set-fmt-video=width=1920,height=1536,\
 pixelformat=UYVY --stream-mmap=3 --stream-skip=3 \
 --stream-to=./cif14.out --stream-count=1 --stream-poll

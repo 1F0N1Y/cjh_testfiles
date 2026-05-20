@@ -88,7 +88,6 @@ step "5/6  创建摄像头初始化 systemd service"
 cat > "$SERVICE_DIR/rk3588-camera.service" << EOF
 [Unit]
 Description=RK3588 8-Channel Camera Init (Senyun)
-# i2c 依赖基础驱动，但不依赖 5G，两者可以并行启动
 After=rk3588-base-drivers.service
 Requires=rk3588-base-drivers.service
 
@@ -96,9 +95,7 @@ Requires=rk3588-base-drivers.service
 Type=oneshot
 RemainAfterExit=yes
 ExecStart=$MODULE_DIR/senyun8cam.sh
-# 脚本有大量 sleep 0.3，总耗时约 30 秒，给足余量
 TimeoutStartSec=120
-# i2c 设备偶尔未就绪，失败允许重试一次
 Restart=on-failure
 RestartSec=5
 StartLimitBurst=2
