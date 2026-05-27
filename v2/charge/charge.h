@@ -120,4 +120,5 @@ int StartCharge(int fd, int status);
 uint32_t GetVoltage(int fd);
 uint8_t IsChargerExist(int fd);
 uint8_t IsFastCharger(int fd);
+float GetPercentFromTable(uint32_t voltage_mv);
 

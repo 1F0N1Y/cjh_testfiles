@@ -1,4 +1,5 @@
 #include "charge.h"
+#include "soc_table.h"
 
 /*
  * 初始化设备
@@ -155,18 +156,38 @@ uint32_t GetVoltage(int fd)
     voltage = OFFSET + bqReadRegister(fd, ADCVBAT_LSB)*64;
     return voltage;
 }
+float GetPercentFromTable(uint32_t voltage_mv)
+{
+    int lo = 0, hi = SOC_TABLE_SIZE - 1;
+
+    if (voltage_mv <= soc_table[lo].voltage_mv)
+        return soc_table[lo].soc_x10 / 10.0f;
+    if (voltage_mv >= soc_table[hi].voltage_mv)
+        return soc_table[hi].soc_x10 / 10.0f;
+
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (soc_table[mid].voltage_mv < voltage_mv)
+            lo = mid + 1;
+        else if (soc_table[mid].voltage_mv > voltage_mv)
+            hi = mid - 1;
+        else
+            return soc_table[mid].soc_x10 / 10.0f;
+    }
+
+    uint16_t x0 = soc_table[hi].voltage_mv;
+    int16_t  y0 = soc_table[hi].soc_x10;
+    uint16_t x1 = soc_table[lo].voltage_mv;
+    int16_t  y1 = soc_table[lo].soc_x10;
+    int16_t  y  = y0 + (int)(y1 - y0) * (int)(voltage_mv - x0) / (int)(x1 - x0);
+
+    return y / 10.0f;
+}
+
 float GetPercent(int fd)
 {
-    uint32_t voltage = 0;
-    float percent;
-    voltage = GetVoltage(fd);
-    percent = 100 * ((float)voltage-MIN_BAT)/(MAX_BAT - MIN_BAT);
-    if(percent < 0)
-        percent = 0;
-    if(percent > 100)
-        percent = 100;
-    // printf("it is %.2f%% now, %d mv\r\n", percent, voltage);
-    return percent;
+    uint32_t voltage = GetVoltage(fd);
+    return GetPercentFromTable(voltage);
 }
 /*
  * 是否接入充电器
