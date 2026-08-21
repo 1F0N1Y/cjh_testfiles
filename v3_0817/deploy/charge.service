@@ -1,0 +1,17 @@
+[Unit]
+Description=Battery Charge Controller
+# 确保在i2c设备准备好之后再启动
+After=basic.target
+
+[Service]
+Type=simple
+ExecStart=/usr/local/bin/charge
+# 程序崩溃自动重启
+Restart=on-failure
+RestartSec=3s
+# 日志可以通过 journalctl 查看
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
